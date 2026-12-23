@@ -54,9 +54,20 @@ def validate(entry: str) -> str:
 
 
 def testify(entry: str) -> str:
-    """The claim comes first; the correction is the punchline."""
-    if not entry.startswith("You told the airline"):
+    """The claim comes first; the correction is the punchline.
+
+    Structure is part of the joke: sentence one is the owner's
+    version, sentence two is the suitcase's. Swap them and the
+    accusation dissolves into a complaint, so the order is checked
+    as strictly as the wording.
+    """
+    claim, _, correction = entry.partition(". ")
+    if not claim.startswith("You told the airline"):
         raise ValueError("entry must open with the owner's false claim")
+    if "in transit" not in claim:
+        raise ValueError("the false claim must blame transit")
+    if not correction.startswith("It broke under your knee"):
+        raise ValueError("the correction must name the knee first")
     if entry.count(".") != 2:
         raise ValueError("entry needs exactly claim then correction")
     if not entry.endswith("on Tuesday."):
